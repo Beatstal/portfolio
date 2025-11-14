@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kasama's Web & Game Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1080px;
+      padding: 24px 16px 40px;
+    }
+
+    .header {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(96,165,250,0.6);
+      font-size: 11px;
+      color: #bfdbfe;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #9ca3af;
+      max-width: 560px;
+    }
+
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 840px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      position: relative;
+      background: radial-gradient(circle at top left, #020617 0, #020617 70%);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 22px 60px rgba(15,23,42,0.9);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top left, rgba(59,130,246,0.25), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-tag-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid #1f2937;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f9fafb;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .tech-line {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .tech-line span {
+      color: #bfdbfe;
+      font-weight: 500;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-demo {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #e5e7eb;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.9);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+
+    .btn-demo:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 16px 40px rgba(59, 130, 246, 1);
+    }
+
+    .btn-code {
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+      border: 1px solid #374151;
+    }
+
+    .meta {
+      font-size: 10px;
+      color: #6b7280;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="title-line">
+        <h1>PROJECTS</h1>
+        <span class="tag">Portfolio</span>
+      </div>
+      <p class="subtitle">
+        รวมเว็บและเกมทั้งหมดที่ผมทำด้วย HTML, CSS, JavaScript (รันบน GitHub Pages ได้ทุกตัว)
+        เพื่อใช้ทั้งฝึกทักษะและโชว์ผลงานเวลาไปสมัครเรียน/สมัครงานครับ
+      </p>
+    </header>
+
+    <main class="grid">
+      <!-- 1 DevQuiz -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Web App</span>
+            <span class="meta">DevQuiz</span>
+          </div>
+          <h2 class="card-title">DevQuiz – Basic Computer & Coding Quiz</h2>
+          <p class="card-desc">
+            เว็บ Quiz ทดสอบความรู้พื้นฐานคอมพิวเตอร์และโค้ดดิ้ง แสดงคำถามทีละข้อ เช็คคำตอบ นับคะแนน และสรุปผลให้ทันทีบนหน้าเว็บ.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/dashboard1/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/dashboard1" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 Age Time -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Utility</span>
+            <span class="meta">Age Time</span>
+          </div>
+          <h2 class="card-title">Age Time – Simple Age Calculator</h2>
+          <p class="card-desc">
+            เว็บคำนวณอายุจากวันเกิดที่เลือก แสดงเวลาเป็นปี วัน ชั่วโมง นาที หรือวินาที และคำนวณเวลาที่ผ่านมา/เหลือถึงอายุเป้าหมายแบบเรียบง่าย.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/lifetime/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/lifetime" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 BMI -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Health Tool</span>
+            <span class="meta">HealthBalance</span>
+          </div>
+          <h2 class="card-title">HealthBalance – BMI Checker & Guide</h2>
+          <p class="card-desc">
+            เว็บคำนวณค่า BMI จากส่วนสูงและน้ำหนัก พร้อมสีแบ่งระดับ ผอม–สมส่วน–อ้วน และคำแนะนำสุขภาพอย่างง่าย.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/bmi/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/bmi" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Password Generator -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Security</span>
+            <span class="meta">PinkSafe</span>
+          </div>
+          <h2 class="card-title">PinkSafe – Password Generator</h2>
+          <p class="card-desc">
+            ตัวสร้างรหัสผ่านโทนชมพู เลือกความยาว, ประเภทตัวอักษร และเพิ่มประโยคที่อยากมีในรหัส พร้อมแถบประเมินความแข็งแรงและปุ่ม copy.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/random/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/random" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 Currency Converter -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Utility</span>
+            <span class="meta">FxLite</span>
+          </div>
+          <h2 class="card-title">FxLite – Currency Converter</h2>
+          <p class="card-desc">
+            เว็บแปลงสกุลเงิน เลือก from/to และกรอกจำนวนเงิน ระบบคำนวณอัตราแลกเปลี่ยนอัตโนมัติตามเรทที่กำหนด.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/Currency-Converter/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/Currency-Converter" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 GPA Calculator -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">School Tool</span>
+            <span class="meta">GradeMate</span>
+          </div>
+          <h2 class="card-title">GradeMate – GPA Calculator</h2>
+          <p class="card-desc">
+            เว็บคำนวณ GPA เพิ่ม/ลบวิชาได้ กรอกหน่วยกิตและคะแนน ระบบจะแปลงเป็นเกรดและคำนวณเกรดเฉลี่ยให้ทันที.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/GPA/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/GPA" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 Word Guess -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Game</span>
+            <span class="meta">WordBox</span>
+          </div>
+          <h2 class="card-title">WordBox – Mini Word Guess Game</h2>
+          <p class="card-desc">
+            เกมเดาคำอังกฤษสไตล์ Wordle มีตารางตัวอักษรเปลี่ยนสีตามความถูกต้อง และนับสถิติการชนะ.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/word/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/word" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 NeonSnake -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Game</span>
+            <span class="meta">NeonSnake</span>
+          </div>
+          <h2 class="card-title">NeonSnake – Classic Snake Game</h2>
+          <p class="card-desc">
+            เกมงูบน Canvas ธีมเนียน ๆ กินอาหารเพื่อยืดความยาว มีปุ่มบังคับบนมือถือและเก็บ high score.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript (Canvas)</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/snake/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/snake" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 Neon Space Shooter -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Game</span>
+            <span class="meta">Neon Space Shooter</span>
+          </div>
+          <h2 class="card-title">Neon Space Shooter</h2>
+          <p class="card-desc">
+            เกมจรวดยิงเอเลี่ยนบนอวกาศ ยิงกระสุนรัวได้ ปรับความยากได้ และเก็บคะแนนสูงสุด.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript (Canvas)</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/rocket/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/rocket" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 Dino Runner -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Game</span>
+            <span class="meta">Dino Runner</span>
+          </div>
+          <h2 class="card-title">Dino Runner – Chrome Dino Clone</h2>
+          <p class="card-desc">
+            เกมไดโนวิ่งกระโดดข้ามเสาแบบ Chrome Dino ใช้ลูกศรขึ้น/Space กระโดด มีระบบเพิ่มความเร็วและ high score.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript (Canvas)</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/dino/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/dino" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 TypeRush -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Tool / Game</span>
+            <span class="meta">TypeRush</span>
+          </div>
+          <h2 class="card-title">TypeRush – Typing Speed Tester</h2>
+          <p class="card-desc">
+            เว็บวัดความเร็วพิมพ์ภาษาอังกฤษ เลือกเวลาได้ แสดง WPM, Accuracy แบบ real-time และเก็บ Best WPM.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/Typing-Speed-Tester/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/Typing-Speed-Tester" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 Focus Flow -->
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-tag-line">
+            <span class="chip">Productivity</span>
+            <span class="meta">Focus Flow</span>
+          </div>
+          <h2 class="card-title">Focus Flow – Pomodoro & Tasks</h2>
+          <p class="card-desc">
+            เว็บ Pomodoro Timer พร้อม To-do list ในหน้าเดียว ใช้โหมด Focus/Pause/Pomodoro นับรอบโฟกัสและเก็บงานใน localStorage.
+          </p>
+          <p class="tech-line">
+            Tech: <span>HTML, CSS, JavaScript</span>
+          </p>
+          <div class="card-footer">
+            <div class="btn-group">
+              <a href="https://beatstal.github.io/Focus-Timer/" target="_blank" class="btn btn-demo">Demo</a>
+              <a href="https://github.com/Beatstal/Focus-Timer" target="_blank" class="btn btn-code">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Built with ❤️ by Kasama Phansuwan – All projects hosted on GitHub Pages.
+    </footer>
+  </div>
+</body>
+</html>
